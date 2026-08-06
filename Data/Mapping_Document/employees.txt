@@ -1,0 +1,8 @@
+id,first_name,last_name,age,status,salary
+101,Aarav,Sharma,34,ACTIVE,75000
+102,Priya,Patel,28,ACTIVE,58000
+103,Rohan,Verma,42,INACTIVE,
+104,Sneha,Kulkarni,31,ACTIVE,82000
+105,Vikram,Singh,25,PENDING,45000
+106,Neha,Joshi,38,ACTIVE,
+107,Aniket,Deshmukh,45,ACTIVE,91000
