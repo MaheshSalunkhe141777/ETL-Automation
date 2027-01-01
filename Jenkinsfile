@@ -19,7 +19,7 @@ pipeline {
             }
         }
 
-                stage('Setup Environment') {
+        stage('Setup Environment') {
             steps {
                 bat """
                     if not exist %VENV_DIR% python -m venv %VENV_DIR%
@@ -28,12 +28,11 @@ pipeline {
                     if exist requirements.txt (
                         pip install -r requirements.txt
                     ) else (
-                        pip install pandas openpyxl pytest pytest-html pyodbc
+                        pip install pandas openpyxl pytest pytest-html
                     )
                 """
             }
         }
-
 
         stage('Run ETL Validation') {
             steps {
@@ -41,7 +40,7 @@ pipeline {
                     call %VENV_DIR%\\Scripts\\activate.bat
                     if not exist Reports mkdir Reports
                     set PYTHONPATH=%CD%
-                    pytest Tests --junitxml=Reports/results.xml --html=Reports/report.html --self-contained-html
+                    python Runner_2.py
                 """
             }
         }
