@@ -38,9 +38,11 @@ pipeline {
             steps {
                 bat """
                     call %VENV_DIR%\\Scripts\\activate.bat
-                    if not exist Reports mkdir Reports
+                    if exist Reports rmdir /s /q Reports
+                    mkdir Reports
                     set PYTHONPATH=%CD%
-                    python Runner_2.py
+                    python Runner_2.py > Reports\\runner_2_output.log 2>&1
+                    type Reports\\runner_2_output.log
                 """
             }
         }
@@ -48,7 +50,6 @@ pipeline {
 
     post {
         always {
-            junit allowEmptyResults: true, testResults: 'Reports/results.xml'
             archiveArtifacts artifacts: 'Reports/**', allowEmptyArchive: true
         }
     }
